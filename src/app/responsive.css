@@ -154,19 +154,19 @@
         max-width: 100%;
         width: 100%;
         margin: 0;
-        padding: 22px 18px 24px;
+        padding: 10px 14px 8px;
         border-radius: 16px;
         background-size: 140px auto;
     }
 
     .hero-card .section-badge {
         font-size: 10px;
-        padding: 5px 10px;
+        padding: 5px 0px;
         margin-bottom: 12px;
     }
 
     .hero-card-title {
-        font-size: 24px;
+        font-size: 20px;
         margin-bottom: 10px;
     }
 
@@ -252,9 +252,19 @@
 
 @media (max-width: 576px) {
     .map-section {
-        padding: 48px 0 56px;
+        padding: 0px 0 56px;
         min-height: auto;
         flex-direction: column;
+    }
+
+    .section-badge {
+        padding-left: 0;
+    }
+
+    .communities-header,
+    .awards-title,
+    .awards-header {
+        text-align: left;
     }
 
     .map-bg-wrap {
@@ -284,6 +294,7 @@
 
     .built-next-title {
         font-size: 28px;
+        text-align: left;
     }
 
     .built-next-grid {
@@ -293,6 +304,10 @@
 
     .built-next-img-wrap {
         height: 240px;
+    }
+
+    .built-next-header {
+        text-align: left;
     }
 }
 
@@ -439,7 +454,6 @@
     }
 
     .communities-sub-title {
-
         font-size: 30px;
         line-height: 1.25;
     }
@@ -451,6 +465,7 @@
     .btn-primary-pill {
         font-size: 16px;
     }
+
     .footer-logo-img {
         font-size: 64px;
     }
@@ -458,10 +473,534 @@
     .footer-box {
         padding: 56px 16px 0;
     }
+
     .built-next-card-title {
         font-size: 30px;
     }
+
     .hero-card {
-right: 0;
+        right: 0;
+        top: 0;
     }
+
+    .cta-circle-icon {
+        width: 26px;
+        height: 26px;
+    }
+}
+
+
+/* Mobile & Tablet Map Positioning + Horizontal Swipeable Grids */
+@media (max-width: 991px) {
+    .map-canvas {
+        width: 155%;
+        margin-left: -48%;
+    }
+
+    .map-bg-img {
+        object-fit: contain;
+        object-position: center;
+    }
+}
+
+@media (max-width: 576px) {
+    .map-section {
+        padding: 48px 0 56px;
+        min-height: 540px;
+    }
+
+    .map-bg-wrap {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        margin: 0;
+    }
+
+    .map-top-shade {
+        display: block;
+        background: linear-gradient(180deg,
+                rgba(245, 244, 242, 0.92) 0%,
+                rgba(245, 244, 242, 0.72) 45%,
+                rgba(245, 244, 242, 0.35) 100%);
+    }
+
+    .map-canvas {
+        width: 175%;
+        margin-left: -62%;
+    }
+
+    .map-locator-img {
+        width: 40px;
+    }
+
+    /* Horizontal swipeable Communities on mobile */
+    .communities-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 16px;
+        padding-bottom: 8px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .communities-grid::-webkit-scrollbar {
+        display: none;
+    }
+
+    .community-card {
+        flex: 0 0 82%;
+        scroll-snap-align: start;
+    }
+}
+
+
+/* Mobile & Tablet Map Positioning + Horizontal Swipeable Grids */
+@media (max-width: 991px) {
+    .map-canvas {
+        width: 155%;
+        margin-left: -48%;
+    }
+
+    .map-bg-img {
+        object-fit: contain;
+        object-position: center;
+    }
+}
+
+@media (max-width: 576px) {
+    .map-section {
+        padding: 48px 0 0px;
+        min-height: 540px;
+    }
+
+    .map-bg-wrap {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        margin: 0;
+    }
+
+    .map-top-shade {
+        display: block;
+        background: linear-gradient(180deg,
+                rgba(245, 244, 242, 0.92) 0%,
+                rgba(245, 244, 242, 0.72) 45%,
+                rgba(245, 244, 242, 0.35) 100%);
+    }
+
+    .map-canvas {
+        width: 175%;
+        margin-left: -62%;
+    }
+
+
+
+    /* Horizontal swipeable Communities on mobile */
+    .communities-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 16px;
+        padding-bottom: 8px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .communities-grid::-webkit-scrollbar {
+        display: none;
+    }
+
+    .community-card {
+        flex: 0 0 82%;
+        scroll-snap-align: start;
+    }
+}
+
+
+/* Mini Map for Portrait Tablets & Mobile (<= 991px) */
+@media (max-width: 991px) {
+    .map-section {
+        flex-direction: column;
+        min-height: auto;
+        padding: 48px 0 0px;
+    }
+
+    .map-bg-wrap {
+        position: relative;
+        inset: auto;
+        order: 2;
+        width: 100%;
+        height: auto;
+        margin-top: 28px;
+    }
+
+    .map-canvas-desktop {
+        display: none;
+    }
+
+    .map-canvas-mini {
+        display: block;
+        width: 100%;
+        max-width: 520px;
+        margin: 0 auto;
+    }
+
+    .map-canvas-mini .map-bg-img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+    }
+
+    .map-top-shade {
+        display: none;
+    }
+}
+
+
+/* Hide phone number in scrolled capsule on tablet/mobile, keep logo & burger */
+@media (max-width: 991px) {
+    .site-header.scrolled .nav-phone-btn {
+        display: none;
+    }
+}
+
+
+/* Responsive additions for About Us Page */
+@media (max-width: 991px) {
+    .about-story-row {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .about-story-row-reverse .about-story-img-wrap {
+        order: -1;
+    }
+
+    .about-process-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-partners-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .about-hero-box {
+        height: 200px;
+        border-radius: 18px;
+    }
+
+    .about-hero-title {
+        font-size: 40px;
+    }
+
+    .communities-title {
+        text-align: left;
+    }
+
+    .about-story-title,
+    .about-process-heading,
+    .about-partners-title {
+        font-size: 28px;
+    }
+
+    .about-story-img-wrap {
+        height: 250px;
+    }
+
+    .about-process-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-partners-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .about-partners-section {
+        border-radius: 20px;
+        padding: 48px 0 56px;
+    }
+
+    .about-testimonial-card {
+        padding: 28px 22px;
+    }
+
+    .about-cta-strip-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about-cta-strip-title {
+        font-size: 22px;
+    }
+
+    .about-story-desc {
+        font-size: 16px;
+    }
+
+    .about-story-section {
+        padding-bottom: 0;
+    }
+
+    .about-process-title {
+        font-size: 18px;
+    }
+
+    .about-process-desc {
+        font-size: 16px;
+    }
+
+    .section-badge {
+        font-size: 13px;
+    }
+
+    .about-testimonial-text {
+
+        font-size: 16px;
+    }
+
+    .about-hero-section {
+        padding-bottom: 0;
+    }
+.contact-hero-section{
+        padding-bottom: 20px;
+
+}
+    .about-partners-header {
+        text-align: left;
+    }
+}
+
+
+/* Responsive additions for Contact Us Page */
+@media (max-width: 991px) {
+    .contact-info-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contact-support-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+
+    .contact-support-img-wrap {
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 576px) {
+    .contact-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-support-title,
+    .contact-page-form-title {
+        font-size: 28px;
+    }
+
+    .contact-page-form-card {
+        padding: 28px 20px;
+    }
+
+    .contact-page-form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Responsive additions for Contact Us Page */
+@media (max-width: 991px) {
+    .contact-info-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contact-support-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+
+    .contact-support-img-wrap {
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 576px) {
+    .contact-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-support-title,
+    .contact-page-form-title {
+        font-size: 28px;
+    }
+
+    .contact-page-form-card {
+        padding: 28px 20px;
+    }
+
+    .contact-page-form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Responsive additions for Gallery Page */
+@media (max-width: 991px) {
+    .gallery-collage-grid {
+        grid-template-columns: repeat(3, 1fr);
+        grid-auto-rows: 150px;
+    }
+
+    .g-item-1,
+    .g-item-2,
+    .g-item-3,
+    .g-item-4,
+    .g-item-5,
+    .g-item-6,
+    .g-item-7,
+    .g-item-8,
+    .g-item-9,
+    .g-item-10,
+    .g-item-11,
+    .g-item-12 {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .g-item-2,
+    .g-item-8 {
+        grid-row: span 2;
+    }
+
+    .g-item-3,
+    .g-item-12 {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 576px) {
+    .gallery-title {
+        font-size: 28px;
+    }
+
+    .gallery-collage-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 135px;
+        gap: 10px;
+    }
+
+    .g-item-1,
+    .g-item-2,
+    .g-item-3,
+    .g-item-4,
+    .g-item-5,
+    .g-item-6,
+    .g-item-7,
+    .g-item-8,
+    .g-item-9,
+    .g-item-10,
+    .g-item-11,
+    .g-item-12 {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .gm-tall {
+        grid-row: span 2;
+    }
+
+    .gm-wide {
+        grid-column: span 2;
+    }
+
+    .gallery-lb-prev {
+        left: 10px;
+    }
+
+    .gallery-lb-next {
+        right: 10px;
+    }
+
+    .gallery-lb-close {
+        top: 10px;
+        right: 10px;
+    }
+}
+
+
+/* Responsive additions for FAQ Page */
+@media (max-width: 991px) {
+  .faq-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .faq-title {
+    font-size: 28px;
+  }
+
+  .faq-question-btn {
+    padding: 16px 10px;
+  }
+
+  .faq-answer {
+    padding: 0 10px 16px 38px;
+  }
+}
+
+
+/* Responsive additions for FAQ Page */
+@media (max-width: 991px) {
+  .faq-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .faq-title {
+    font-size: 28px;
+  }
+
+  .faq-question-btn {
+    padding: 16px 10px;
+  }
+
+  .faq-answer {
+    padding: 0 10px 16px 38px;
+  }
+}
+
+
+@media (max-width: 991px) {
+  .gallery-collage-grid {
+    grid-auto-flow: dense;
+  }
+}
+
+
+/* Responsive additions for Remodeling Page */
+@media (max-width: 991px) {
+  .remodel-intro-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .remodel-intro-img-wrap {
+    height: 320px;
+  }
+}
+
+@media (max-width: 576px) {
+  .remodel-intro-title {
+    font-size: 28px;
+  }
+
+  .remodel-intro-img-wrap {
+    height: 250px;
+  }
 }

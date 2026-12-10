@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 
 const WORK_IMAGES = [
@@ -16,7 +16,10 @@ const LOOP_IMAGES = [...WORK_IMAGES, ...WORK_IMAGES, ...WORK_IMAGES];
 export default function CloserLookSection() {
   const [index, setIndex] = useState(WORK_IMAGES.length);
   const [isTransitioning, setIsTransitioning] = useState(true);
+  const [loadedMap, setLoadedMap] = useState({});
   const trackRef = useRef(null);
+  const touchStartX = useRef(0);
+  const touchEndX = useRef(0);
 
   const handleNext = () => {
     setIsTransitioning(true);
@@ -38,9 +41,44 @@ export default function CloserLookSection() {
     }
   };
 
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.touches[0].clientX;
+    touchEndX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchMove = (e) => {
+    touchEndX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = () => {
+    const diff = touchStartX.current - touchEndX.current;
+    if (Math.abs(diff) > 40) {
+      if (diff > 0) {
+        handleNext();
+      } else {
+        handlePrev();
+      }
+    }
+  };
+
+  const handleImageLoad = (src) => {
+    setLoadedMap((prev) => (prev[src] ? prev : { ...prev, [src]: true }));
+  };
+
+  useEffect(() => {
+    if (!trackRef.current) return;
+    const imgs = trackRef.current.querySelectorAll("img");
+    imgs.forEach((img) => {
+      if (img.complete && img.naturalWidth > 0) {
+        const src = img.getAttribute("src");
+        if (src) handleImageLoad(src);
+      }
+    });
+  }, []);
+
   return (
     <section className="closer-look-section">
-      <div className="container container-nav">
+      <div className="container">
         <div className="closer-look-header">
           <div>
             <span className="section-badge">FEATURED CUSTOM HOMES</span>
@@ -92,8 +130,13 @@ export default function CloserLookSection() {
         </div>
       </div>
 
-      {/* Seamless Full-Bleed Carousel */}
-      <div className="closer-carousel-viewport">
+      {/* Seamless Full-Bleed Carousel with Touch Swipe & Loading */}
+      <div
+        className="closer-carousel-viewport"
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+      >
         <div
           ref={trackRef}
           className="closer-carousel-track"
@@ -105,15 +148,20 @@ export default function CloserLookSection() {
               : "none",
           }}
         >
-          {LOOP_IMAGES.map((item, idx) => (
-            <div key={`${item.src}-${idx}`} className="closer-slide-card">
-              <img
-                src={item.src}
-                alt={item.alt}
-                className="closer-slide-img"
-              />
-            </div>
-          ))}
+          {LOOP_IMAGES.map((item, idx) => {
+            const isLoaded = !!loadedMap[item.src];
+            return (
+              <div key={`${item.src}-${idx}`} className="closer-slide-card">
+                {!isLoaded && <div className="closer-slide-skeleton" />}
+                <img
+                  src={item.src}
+                  alt={item.alt}
+                  className={`closer-slide-img ${isLoaded ? "loaded" : ""}`}
+                  onLoad={() => handleImageLoad(item.src)}
+                />
+              </div>
+            );
+          })}
         </div>
       </div>
 

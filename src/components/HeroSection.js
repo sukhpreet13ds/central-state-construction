@@ -5,8 +5,8 @@ import Link from "next/link";
 
 // Replace heroSlide2 and heroSlide3 paths with your other two slide images later
 const heroSlide1 = "/assets/heroSlide1.png";
-const heroSlide2 = "/assets/heroSlide1.png";
-const heroSlide3 = "/assets/heroSlide1.png";
+const heroSlide2 = "/assets/heroSlide2.webp";
+const heroSlide3 = "/assets/heroSlide3.webp";
 
 const HERO_SLIDES = [
   {
@@ -60,13 +60,16 @@ export default function HeroSection() {
     <section className="hero-section">
       <div className="container">
         <div className="hero-wrapper">
-          {/* Background Slide Image */}
+          {/* Background Slide Images with Smooth Zoom Transition */}
           <div className="hero-slide-media">
-            <img
-              src={currentSlide.image}
-              alt={currentSlide.alt}
-              className="hero-slide-img"
-            />
+            {HERO_SLIDES.map((slide, idx) => (
+              <img
+                key={slide.id}
+                src={slide.image}
+                alt={slide.alt}
+                className={`hero-slide-img ${idx === activeIndex ? "active" : ""}`}
+              />
+            ))}
             <div className="hero-slide-overlay" />
           </div>
 

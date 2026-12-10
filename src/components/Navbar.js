@@ -1,12 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
-  { label: "Services", href: "/services" },
+  {
+    label: "Services",
+    href: "/services",
+    children: [
+      { label: "Custom Homes", href: "/services" },
+      { label: "Remodeling", href: "/services/remodeling" },
+    ],
+  },
   { label: "Gallery", href: "/gallery" },
   { label: "About Us", href: "/about-us" },
   { label: "Contact Us", href: "/contact-us" },
@@ -15,9 +22,27 @@ const NAV_LINKS = [
 export default function Navbar() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 120);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="site-header">
+    <header className={`site-header ${scrolled ? "scrolled" : ""}`}>
       {/* Top Utility Bar */}
       <div className="top-bar">
         <div className="container container-nav top-bar-inner">
@@ -131,7 +156,51 @@ export default function Navbar() {
 
           <ul className={`nav-links ${menuOpen ? "open" : ""}`}>
             {NAV_LINKS.map((item) => {
-              const isActive = pathname === item.href;
+              const isActive =
+                pathname === item.href ||
+                (item.children &&
+                  item.children.some((sub) => pathname === sub.href));
+              if (item.children) {
+                return (
+                  <li key={item.href} className="nav-item-dropdown">
+                    <Link
+                      href={item.href}
+                      className={`nav-link ${isActive ? "active" : ""}`}
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      {item.label}
+                      <svg
+                        width="12"
+                        height="12"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.4"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="nav-dropdown-caret"
+                      >
+                        <path d="m6 9 6 6 6-6" />
+                      </svg>
+                    </Link>
+                    <ul className="nav-dropdown-menu">
+                      {item.children.map((sub) => (
+                        <li key={sub.href}>
+                          <Link
+                            href={sub.href}
+                            className={`nav-dropdown-link ${
+                              pathname === sub.href ? "active" : ""
+                            }`}
+                            onClick={() => setMenuOpen(false)}
+                          >
+                            {sub.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                );
+              }
               return (
                 <li key={item.href}>
                   <Link
@@ -172,13 +241,143 @@ export default function Navbar() {
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((prev) => !prev)}
             >
-              <span />
-              <span />
-              <span />
+              <span className="burger-line burger-line-top" />
+              <span className="burger-line burger-line-bottom" />
             </button>
           </div>
         </div>
       </nav>
+
+      {/* Mobile Fullscreen Slide-Down Menu Panel */}
+      <div
+        className={`mobile-menu-panel ${menuOpen ? "open" : ""}`}
+        style={{ backgroundImage: "url('/assets/formBg.png')" }}
+        aria-hidden={!menuOpen}
+      >
+        <div className="mobile-menu-header">
+          <button
+            type="button"
+            className="mobile-menu-close"
+            aria-label="Close navigation menu"
+            onClick={() => setMenuOpen(false)}
+          >
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <ul className="mobile-menu-list">
+          {NAV_LINKS.map((item) => {
+            const isActive =
+              pathname === item.href ||
+              (item.children &&
+                item.children.some((sub) => pathname === sub.href));
+
+            if (item.children) {
+              return (
+                <li key={`mobile-${item.href}`}>
+                  <button
+                    type="button"
+                    className={`mobile-menu-link mobile-menu-toggle-btn ${
+                      isActive ? "active" : ""
+                    }`}
+                    aria-expanded={mobileServicesOpen}
+                    onClick={() => setMobileServicesOpen((prev) => !prev)}
+                  >
+                    <span>{item.label}</span>
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className={`mobile-menu-caret ${
+                        mobileServicesOpen ? "open" : ""
+                      }`}
+                    >
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </button>
+
+                  {mobileServicesOpen && (
+                    <ul className="mobile-submenu">
+                      {item.children.map((sub) => (
+                        <li key={`mobile-sub-${sub.href}`}>
+                          <Link
+                            href={sub.href}
+                            className={`mobile-submenu-link ${
+                              pathname === sub.href ? "active" : ""
+                            }`}
+                            onClick={() => {
+                              setMenuOpen(false);
+                              setMobileServicesOpen(false);
+                            }}
+                          >
+                            <span>{sub.label}</span>
+                            <svg
+                              width="16"
+                              height="16"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            >
+                              <path d="M7 17 17 7" />
+                              <path d="M7 7h10v10" />
+                            </svg>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              );
+            }
+
+            return (
+              <li key={`mobile-${item.href}`}>
+                <Link
+                  href={item.href}
+                  className={`mobile-menu-link ${isActive ? "active" : ""}`}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  <span>{item.label}</span>
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="mobile-menu-arrow"
+                  >
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
     </header>
   );
 }
