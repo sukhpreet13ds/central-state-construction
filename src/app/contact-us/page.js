@@ -55,7 +55,7 @@ export default function ContactUsPage() {
         <div className="container">
           <div
             className="about-hero-box"
-            style={{ backgroundImage: "url('/assets/contactBgHero.webp')" }}
+            style={{ backgroundImage: "url('/assets/contactBGPage.webp')" }}
           >
             <div className="about-hero-overlay" />
             <h1 className="about-hero-title">Contact Us</h1>

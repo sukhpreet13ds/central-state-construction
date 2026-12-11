@@ -16,7 +16,7 @@ export default function RemodelingPage() {
         <div className="container">
           <div
             className="about-hero-box"
-            style={{ backgroundImage: "url('/assets/heroSlide1.png')" }}
+            style={{ backgroundImage: "url('/assets/modelingBG.webp')" }}
           >
             <div className="about-hero-overlay" />
             <h1 className="about-hero-title">Remodeling</h1>

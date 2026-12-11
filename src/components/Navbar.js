@@ -8,9 +8,9 @@ const NAV_LINKS = [
   { label: "Home", href: "/" },
   {
     label: "Services",
-    href: "/services",
+    href: "/services/custom-homes",
     children: [
-      { label: "Custom Homes", href: "/services" },
+      { label: "Custom Homes", href: "/services/custom-homes" },
       { label: "Remodeling", href: "/services/remodeling" },
     ],
   },
@@ -162,11 +162,12 @@ export default function Navbar() {
                   item.children.some((sub) => pathname === sub.href));
               if (item.children) {
                 return (
-                  <li key={item.href} className="nav-item-dropdown">
-                    <Link
-                      href={item.href}
-                      className={`nav-link ${isActive ? "active" : ""}`}
-                      onClick={() => setMenuOpen(false)}
+                  <li key={item.label} className="nav-item-dropdown">
+                    <button
+                      type="button"
+                      className={`nav-link nav-dropdown-trigger ${
+                        isActive ? "active" : ""
+                      }`}
                     >
                       {item.label}
                       <svg
@@ -182,7 +183,7 @@ export default function Navbar() {
                       >
                         <path d="m6 9 6 6 6-6" />
                       </svg>
-                    </Link>
+                    </button>
                     <ul className="nav-dropdown-menu">
                       {item.children.map((sub) => (
                         <li key={sub.href}>

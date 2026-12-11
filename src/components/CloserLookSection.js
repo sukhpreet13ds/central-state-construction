@@ -78,7 +78,7 @@ export default function CloserLookSection() {
 
   return (
     <section className="closer-look-section">
-      <div className="container">
+      <div className="container container-nav">
         <div className="closer-look-header">
           <div>
             <span className="section-badge">FEATURED CUSTOM HOMES</span>

@@ -71,7 +71,7 @@ export default function ContactPageForm() {
             </span>
           </label>
 
-          <button type="submit" className="btn-primary-pill contact-submit">
+          <button type="submit" className="btn-primary-pill contact-submit btn-spec">
             <span className="cta-circle-icon cta-circle-white">
               <svg
                 width="14"
