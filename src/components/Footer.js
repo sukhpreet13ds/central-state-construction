@@ -65,8 +65,8 @@ export default function Footer() {
         <div className="footer-col">
           <h4 className="footer-heading">Business Hours</h4>
           <ul className="footer-hours">
-            <li>Mon to Fri: 9:00 am – 6:00 pm</li>
-            <li>Saturday: 10:00 am – 2:00 pm</li>
+            <li>Mon to Fri: 8:00 am – 5:00 pm</li>
+            <li>Saturday: Closed</li>
             <li>Sunday: Closed</li>
           </ul>
         </div>

@@ -40,7 +40,7 @@ const INFO_CARDS = [
   {
     icon: FaCalendarAlt,
     title: "Working Days",
-    highlight: "Mon to Fri - 8am - 9pm, Sat & Sun - Holiday",
+    highlight: "Mon to Fri - 8am - 5  pm, Sat & Sun - Holiday",
     href: null,
     description:
       "We're open Monday to Friday, 8am to 9pm. Closed on weekends.",

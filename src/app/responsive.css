@@ -1317,3 +1317,49 @@
         padding-right: 19px;
     }
 }
+
+
+/* Responsive additions for Gallery Filter Grid */
+@media (max-width: 991px) {
+  .gallery-uniform-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+}
+
+@media (max-width: 576px) {
+  .gallery-uniform-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .gallery-filter-arrow {
+    width: 34px;
+    height: 34px;
+    font-size: 14px;
+  }
+}
+
+
+/* Masonry columns for Tablet & Mobile */
+@media (max-width: 991px) {
+  .gallery-uniform-grid {
+    column-count: 3;
+    column-gap: 12px;
+  }
+
+  .gallery-uniform-card {
+    margin-bottom: 12px;
+  }
+}
+
+@media (max-width: 576px) {
+  .gallery-uniform-grid {
+    column-count: 2;
+    column-gap: 10px;
+  }
+
+  .gallery-uniform-card {
+    margin-bottom: 10px;
+  }
+}

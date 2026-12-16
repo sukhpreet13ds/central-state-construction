@@ -16,7 +16,7 @@ const PROCESS_STEPS = [
   },
   {
     num: "02",
-    title: "Customizing your plan or ours",
+    title: "Customizing your Plan or Ours",
     description:
       "Whether you have a floor plan in mind or you choose from one of our many floor plans, trust that having built over 1,000 homes we are able to customize them to meet your lifestyle, needs and budget.",
   },
@@ -28,7 +28,7 @@ const PROCESS_STEPS = [
   },
   {
     num: "04",
-    title: "Interior color selections",
+    title: "Interior Color Selections",
     description:
       "We know that you will want your home to reflect your fine taste and compliment your lifestyle. You will be assisted by our professionals to select every detail of your home.",
   },
@@ -61,7 +61,7 @@ export default function AboutUsPage() {
         <div className="container">
           <div
             className="about-hero-box"
-            style={{ backgroundImage: "url('/assets/aboutHeroBg.webp')" }}
+            style={{ backgroundImage: "url('/assets/aboutBGNEW.webp')" }}
           >
             <div className="about-hero-overlay" />
             <h1 className="about-hero-title">About</h1>

@@ -1,96 +1,39 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import { FaArrowLeft, FaArrowRight, FaTimes } from "react-icons/fa";
 
-const GALLERY_ITEMS = [
-  {
-    src: "/assets/unique2.png",
-    title: "Stonebridge Residence",
-    desktopClass: "g-item-1",
-    mobileClass: "gm-square",
-  },
-  {
-    src: "/assets/heroSlide1.png",
-    title: "Waterfront Sunset Estate",
-    desktopClass: "g-item-2",
-    mobileClass: "gm-tall",
-  },
-  {
-    src: "/assets/custom1.png",
-    title: "The Mediterranean Dream",
-    desktopClass: "g-item-3",
-    mobileClass: "gm-wide",
-  },
-  {
-    src: "/assets/sco1.png",
-    title: "Poolside Lanai Oasis",
-    desktopClass: "g-item-4",
-    mobileClass: "gm-tall",
-  },
-  {
-    src: "/assets/homes1.png",
-    title: "Bellechase Cottage",
-    desktopClass: "g-item-5",
-    mobileClass: "gm-square",
-  },
-  {
-    src: "/assets/approach1.webp",
-    title: "Countryside Manor",
-    desktopClass: "g-item-6",
-    mobileClass: "gm-square",
-  },
-  {
-    src: "/assets/sco2.png",
-    title: "Grand Living Room",
-    desktopClass: "g-item-7",
-    mobileClass: "gm-square",
-  },
-  {
-    src: "/assets/sco3.png",
-    title: "Coastal View Lounge",
-    desktopClass: "g-item-8",
-    mobileClass: "gm-tall",
-  },
-  {
-    src: "/assets/approach2.webp",
-    title: "Chef's Custom Kitchen",
-    desktopClass: "g-item-9",
-    mobileClass: "gm-wide",
-  },
-  {
-    src: "/assets/custom2.png",
-    title: "Open Concept Remodel",
-    desktopClass: "g-item-10",
-    mobileClass: "gm-square",
-  },
-  {
-    src: "/assets/unique1.png",
-    title: "Coffered Ceiling Suite",
-    desktopClass: "g-item-11",
-    mobileClass: "gm-square",
-  },
-  {
-    src: "/assets/sco4.png",
-    title: "Ocala Reserve Home",
-    desktopClass: "g-item-12",
-    mobileClass: "gm-wide",
-  },
-];
-
-export default function GalleryGrid() {
+export default function GalleryGrid({ categories, images }) {
+  const [activeCategory, setActiveCategory] = useState("ALL");
   const [selectedIndex, setSelectedIndex] = useState(null);
+  const filterScrollRef = useRef(null);
+
+  const filteredImages =
+    activeCategory === "ALL"
+      ? images
+      : images.filter((img) => img.category === activeCategory);
+
+  const scrollFilters = (direction) => {
+    if (!filterScrollRef.current) return;
+    filterScrollRef.current.scrollBy({
+      left: direction * 280,
+      behavior: "smooth",
+    });
+  };
 
   const handlePrev = (e) => {
     e?.stopPropagation();
     setSelectedIndex((prev) =>
-      prev === null ? null : (prev - 1 + GALLERY_ITEMS.length) % GALLERY_ITEMS.length
+      prev === null
+        ? null
+        : (prev - 1 + filteredImages.length) % filteredImages.length
     );
   };
 
   const handleNext = (e) => {
     e?.stopPropagation();
     setSelectedIndex((prev) =>
-      prev === null ? null : (prev + 1) % GALLERY_ITEMS.length
+      prev === null ? null : (prev + 1) % filteredImages.length
     );
   };
 
@@ -103,10 +46,10 @@ export default function GalleryGrid() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [selectedIndex]);
+  }, [selectedIndex, filteredImages.length]);
 
   const activeItem =
-    selectedIndex !== null ? GALLERY_ITEMS[selectedIndex] : null;
+    selectedIndex !== null ? filteredImages[selectedIndex] : null;
 
   return (
     <section className="gallery-section">
@@ -116,16 +59,61 @@ export default function GalleryGrid() {
           <h2 className="gallery-title">Our Excellent Efforts</h2>
         </div>
 
-        <div className="gallery-collage-grid">
-          {GALLERY_ITEMS.map((item, idx) => (
+        {/* Horizontal Filter Bar with Prev / Next Arrows */}
+        <div className="gallery-filter-bar container-nav" >
+          <button
+            type="button"
+            onClick={() => scrollFilters(-1)}
+            aria-label="Scroll categories left"
+            className="gallery-filter-arrow"
+          >
+            <FaArrowLeft />
+          </button>
+
+          <div ref={filterScrollRef} className="gallery-filter-scroll">
+            {categories.map((cat) => (
+              <button
+                key={cat.label}
+                type="button"
+                onClick={() => {
+                  setActiveCategory(cat.label);
+                  setSelectedIndex(null);
+                }}
+                className={`gallery-filter-btn ${
+                  activeCategory === cat.label ? "active" : ""
+                }`}
+              >
+                {cat.label}
+              </button>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => scrollFilters(1)}
+            aria-label="Scroll categories right"
+            className="gallery-filter-arrow"
+          >
+            <FaArrowRight />
+          </button>
+        </div>
+
+        {/* Uniform Responsive Grid */}
+        <div className="gallery-uniform-grid">
+          {filteredImages.map((item, idx) => (
             <button
-              key={idx}
+              key={`${item.src}-${idx}`}
               type="button"
               onClick={() => setSelectedIndex(idx)}
-              className={`gallery-card ${item.desktopClass} ${item.mobileClass}`}
+              className="gallery-card gallery-uniform-card"
               aria-label={`View ${item.title}`}
             >
-              <img src={item.src} alt={item.title} className="gallery-card-img" />
+              <img
+                src={item.src}
+                alt={item.title}
+                loading="lazy"
+                className="gallery-card-img"
+              />
               <div className="gallery-card-hover">
                 <span className="gallery-card-name">{item.title}</span>
               </div>
@@ -153,7 +141,7 @@ export default function GalleryGrid() {
               aria-label="Previous image"
               className="gallery-lb-arrow gallery-lb-prev"
             >
-              &larr;
+              <FaArrowLeft />
             </button>
 
             <img
@@ -168,7 +156,7 @@ export default function GalleryGrid() {
               aria-label="Next image"
               className="gallery-lb-arrow gallery-lb-next"
             >
-              &rarr;
+              <FaArrowRight />
             </button>
 
             <button
@@ -177,7 +165,7 @@ export default function GalleryGrid() {
               aria-label="Close gallery preview"
               className="gallery-lb-close"
             >
-              &times;
+              <FaTimes />
             </button>
           </div>
         </div>

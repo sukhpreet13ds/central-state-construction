@@ -103,7 +103,7 @@ export default function Navbar() {
                 <circle cx="12" cy="12" r="10" />
                 <polyline points="12 6 12 12 16 14" />
               </svg>
-              Hours: Mon-Fri: 9:00 am - 6:00 pm
+              Hours: Mon-Fri: 8:00 am - 5:00 pm
             </span>
             <span className="top-bar-divider" aria-hidden="true" />
             <div className="top-bar-socials">
