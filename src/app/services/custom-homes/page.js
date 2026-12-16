@@ -113,7 +113,7 @@ export default function ServicesPage() {
       </section>
 
       {/* Second Carousel (separate component) */}
-      <FeaturedLuxuryHomesSection />
+      {/* <FeaturedLuxuryHomesSection /> */}
 
       {/* Testimonials + Red CTA Strip */}
       <AboutTestimonials />

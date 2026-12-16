@@ -11,7 +11,7 @@ const SERVICES_CARDS = [
   {
     image: "/assets/custom2.png",
     alt: "Custom kitchen and living space remodel",
-    title: "Remodel",
+    title: " Home Remodeling",
     description:
       "Sometimes the right home is the one you already have. Center State Construction also provides remodeling services for homeowners looking to update, expand, or rethink their existing space.",
   },
