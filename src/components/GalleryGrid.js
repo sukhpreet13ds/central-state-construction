@@ -6,7 +6,10 @@ import { FaArrowLeft, FaArrowRight, FaTimes } from "react-icons/fa";
 export default function GalleryGrid({ categories, images }) {
   const [activeCategory, setActiveCategory] = useState("ALL");
   const [selectedIndex, setSelectedIndex] = useState(null);
+  const [loadedMap, setLoadedMap] = useState({});
+  const [lbLoaded, setLbLoaded] = useState(false);
   const filterScrollRef = useRef(null);
+  const gridRef = useRef(null);
 
   const filteredImages =
     activeCategory === "ALL"
@@ -47,6 +50,25 @@ export default function GalleryGrid({ categories, images }) {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [selectedIndex, filteredImages.length]);
+
+  const handleImageLoad = (src) => {
+    setLoadedMap((prev) => (prev[src] ? prev : { ...prev, [src]: true }));
+  };
+
+  useEffect(() => {
+    if (!gridRef.current) return;
+    const imgs = gridRef.current.querySelectorAll("img");
+    imgs.forEach((img) => {
+      if (img.complete && img.naturalWidth > 0) {
+        const src = img.getAttribute("src");
+        if (src) handleImageLoad(src);
+      }
+    });
+  }, [activeCategory]);
+
+  useEffect(() => {
+    setLbLoaded(false);
+  }, [selectedIndex]);
 
   const activeItem =
     selectedIndex !== null ? filteredImages[selectedIndex] : null;
@@ -99,26 +121,31 @@ export default function GalleryGrid({ categories, images }) {
         </div>
 
         {/* Uniform Responsive Grid */}
-        <div className="gallery-uniform-grid">
-          {filteredImages.map((item, idx) => (
-            <button
-              key={`${item.src}-${idx}`}
-              type="button"
-              onClick={() => setSelectedIndex(idx)}
-              className="gallery-card gallery-uniform-card"
-              aria-label={`View ${item.title}`}
-            >
-              <img
-                src={item.src}
-                alt={item.title}
-                loading="lazy"
-                className="gallery-card-img"
-              />
-              <div className="gallery-card-hover">
-                <span className="gallery-card-name">{item.title}</span>
-              </div>
-            </button>
-          ))}
+        <div ref={gridRef} className="gallery-uniform-grid">
+          {filteredImages.map((item, idx) => {
+            const isLoaded = !!loadedMap[item.src];
+            return (
+              <button
+                key={`${item.src}-${idx}`}
+                type="button"
+                onClick={() => setSelectedIndex(idx)}
+                className="gallery-card gallery-uniform-card"
+                aria-label={`View ${item.title}`}
+              >
+                {!isLoaded && <div className="closer-slide-skeleton" />}
+                <img
+                  src={item.src}
+                  alt={item.title}
+                  loading="lazy"
+                  className={`gallery-card-img ${isLoaded ? "loaded" : ""}`}
+                  onLoad={() => handleImageLoad(item.src)}
+                />
+                <div className="gallery-card-hover">
+                  <span className="gallery-card-name">{item.title}</span>
+                </div>
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -131,10 +158,7 @@ export default function GalleryGrid({ categories, images }) {
           aria-modal="true"
           aria-label={activeItem.title}
         >
-          <div
-            className="gallery-lightbox-inner"
-            onClick={(e) => e.stopPropagation()}
-          >
+          <div className="gallery-lightbox-inner">
             <button
               type="button"
               onClick={handlePrev}
@@ -144,10 +168,13 @@ export default function GalleryGrid({ categories, images }) {
               <FaArrowLeft />
             </button>
 
+            {!lbLoaded && <div className="gallery-lb-spinner" />}
             <img
               src={activeItem.src}
               alt={activeItem.title}
-              className="gallery-lb-img"
+              className={`gallery-lb-img ${lbLoaded ? "loaded" : ""}`}
+              onClick={(e) => e.stopPropagation()}
+              onLoad={() => setLbLoaded(true)}
             />
 
             <button
