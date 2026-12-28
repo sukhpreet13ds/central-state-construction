@@ -116,7 +116,7 @@ export default function ContactUsPage() {
               </p>
               <div className="contact-support-img-wrap">
                 <img
-                  src="/assets/ContactBuild.png"
+                  src="/assets/contactBuild.png"
                   alt="Modern custom home illustration"
                   className="contact-support-img"
                 />
