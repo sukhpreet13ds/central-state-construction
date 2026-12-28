@@ -38,31 +38,37 @@ export default function ScrollRevealInit() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const elements = Array.from(document.querySelectorAll(TARGET_SELECTOR));
-    if (!elements.length) return;
+    let observer;
+    const rafId = requestAnimationFrame(() => {
+      const elements = Array.from(document.querySelectorAll(TARGET_SELECTOR));
+      if (!elements.length) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const el = entry.target;
-            el.style.opacity = "";
-            el.classList.add("animate__animated", "animate__fadeInUp");
-            observer.unobserve(el);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const el = entry.target;
+              el.style.opacity = "";
+              el.classList.add("animate__animated", "animate__fadeInUp");
+              observer.unobserve(el);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
 
-    elements.forEach((el) => {
-      if (!el.classList.contains("animate__fadeInUp")) {
-        el.style.opacity = "0";
-        observer.observe(el);
-      }
+      elements.forEach((el) => {
+        if (!el.classList.contains("animate__fadeInUp")) {
+          el.style.opacity = "0";
+          observer.observe(el);
+        }
+      });
     });
 
-    return () => observer.disconnect();
+    return () => {
+      cancelAnimationFrame(rafId);
+      if (observer) observer.disconnect();
+    };
   }, [pathname]);
 
   return null;
