@@ -2710,3 +2710,33 @@ img {
     transform: rotate(360deg);
   }
 }
+
+
+/* Gallery Lightbox Counter (bottom-right) */
+.gallery-lb-counter {
+  position: absolute;
+  bottom: 12px;
+  right: 16px;
+  /* background-color: rgba(0, 0, 0, 0.72); */
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+
+/* Position counter directly below the lightbox image */
+.gallery-lb-img-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  max-width: 100%;
+}
+
+.gallery-lb-counter {
+  position: static;
+}

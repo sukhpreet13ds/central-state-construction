@@ -39,7 +39,7 @@ export default function ScrollRevealInit() {
 
   useEffect(() => {
     let observer;
-    const rafId = requestAnimationFrame(() => {
+    const timerId = setTimeout(() => {
       const elements = Array.from(document.querySelectorAll(TARGET_SELECTOR));
       if (!elements.length) return;
 
@@ -58,15 +58,18 @@ export default function ScrollRevealInit() {
       );
 
       elements.forEach((el) => {
-        if (!el.classList.contains("animate__fadeInUp")) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight) {
+          el.classList.add("animate__animated", "animate__fadeInUp");
+        } else if (!el.classList.contains("animate__fadeInUp")) {
           el.style.opacity = "0";
           observer.observe(el);
         }
       });
-    });
+    }, 150);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      clearTimeout(timerId);
       if (observer) observer.disconnect();
     };
   }, [pathname]);

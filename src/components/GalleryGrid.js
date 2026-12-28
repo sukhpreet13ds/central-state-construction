@@ -169,13 +169,18 @@ export default function GalleryGrid({ categories, images }) {
             </button>
 
             {!lbLoaded && <div className="gallery-lb-spinner" />}
-            <img
-              src={activeItem.src}
-              alt={activeItem.title}
-              className={`gallery-lb-img ${lbLoaded ? "loaded" : ""}`}
-              onClick={(e) => e.stopPropagation()}
-              onLoad={() => setLbLoaded(true)}
-            />
+            <div className="gallery-lb-img-wrap">
+              <img
+                src={activeItem.src}
+                alt={activeItem.title}
+                className={`gallery-lb-img ${lbLoaded ? "loaded" : ""}`}
+                onClick={(e) => e.stopPropagation()}
+                onLoad={() => setLbLoaded(true)}
+              />
+              <div className="gallery-lb-counter">
+                {selectedIndex + 1} / {filteredImages.length}
+              </div>
+            </div>
 
             <button
               type="button"
